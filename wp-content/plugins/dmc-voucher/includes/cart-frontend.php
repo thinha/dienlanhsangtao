@@ -32,7 +32,7 @@ class DMC_Voucher_Cart_Frontend {
 	 * Whether coupons should be enabled for the current cart voucher request.
 	 */
 	public static function is_voucher_cart_request() {
-		if ( is_cart() || is_checkout() ) {
+		if ( ( function_exists( 'is_cart' ) && is_cart() ) || ( function_exists( 'is_checkout' ) && is_checkout() ) ) {
 			return true;
 		}
 
@@ -60,7 +60,7 @@ class DMC_Voucher_Cart_Frontend {
 	 * Handle apply-best via native cart POST.
 	 */
 	public static function handle_cart_actions() {
-		if ( ! is_cart() || 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) {
+		if ( ! function_exists( 'is_cart' ) || ! is_cart() || 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) {
 			return;
 		}
 

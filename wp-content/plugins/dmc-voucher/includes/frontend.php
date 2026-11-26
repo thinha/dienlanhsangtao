@@ -65,11 +65,12 @@ class DMC_Voucher_Frontend {
 	}
 
 	public static function enqueue() {
-		if ( ! is_product() && ! self::is_homepage_context() && ! self::is_account_voucher_context() && ! self::is_cart_context() ) {
+		$is_prod = function_exists( 'is_product' ) && is_product();
+		if ( ! $is_prod && ! self::is_homepage_context() && ! self::is_account_voucher_context() && ! self::is_cart_context() ) {
 			return;
 		}
 
-		if ( is_product() && wp_script_is( 'dmc-product-list', 'registered' ) ) {
+		if ( $is_prod && wp_script_is( 'dmc-product-list', 'registered' ) ) {
 			wp_scripts()->registered['dmc-voucher']->deps = array_unique(
 				array_merge( (array) wp_scripts()->registered['dmc-voucher']->deps, [ 'dmc-product-list' ] )
 			);
@@ -78,7 +79,7 @@ class DMC_Voucher_Frontend {
 		wp_enqueue_style( 'dmc-voucher' );
 		wp_enqueue_script( 'dmc-voucher' );
 
-		$product_id = is_product() ? get_the_ID() : 0;
+		$product_id = $is_prod ? get_the_ID() : 0;
 		$product    = $product_id ? wc_get_product( $product_id ) : null;
 		$base_price = 0;
 

@@ -16,7 +16,7 @@ if ( class_exists( 'WooCommerce' ) && WC()->cart ) {
 	$cart_count = WC()->cart->get_cart_contents_count();
 }
 $search_value = is_search() ? get_search_query() : '';
-$show_nav     = ! is_product();
+$show_nav     = ! function_exists( 'is_product' ) || ! is_product();
 ?>
 <header class="pl-search-toolbar">
 	<div class="pl-search-toolbar__bar">

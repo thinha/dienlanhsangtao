@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Whether current request is the custom account layout.
  */
 function dmc_is_account_layout() {
-	return class_exists( 'WooCommerce' ) && is_account_page();
+	return class_exists( 'WooCommerce' ) && function_exists( 'is_account_page' ) && is_account_page();
 }
 
 /**

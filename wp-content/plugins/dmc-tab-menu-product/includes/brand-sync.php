@@ -61,7 +61,9 @@ function dmc_tmp_brand_sync_terms() {
 	usort(
 		$terms,
 		static function ( $a, $b ) {
-			return mb_strlen( $b->name, 'UTF-8' ) - mb_strlen( $a->name, 'UTF-8' );
+			$len_a = function_exists( 'mb_strlen' ) ? mb_strlen( $a->name, 'UTF-8' ) : strlen( $a->name );
+			$len_b = function_exists( 'mb_strlen' ) ? mb_strlen( $b->name, 'UTF-8' ) : strlen( $b->name );
+			return $len_b - $len_a;
 		}
 	);
 
@@ -77,19 +79,25 @@ function dmc_tmp_brand_sync_terms() {
  * @return int[]
  */
 function dmc_tmp_brand_ids_from_title( $title, array $brands ) {
-	$title_norm = mb_strtolower( trim( (string) $title ), 'UTF-8' );
+	$title_trimmed = trim( (string) $title );
+	$title_norm    = function_exists( 'mb_strtolower' ) ? mb_strtolower( $title_trimmed, 'UTF-8' ) : strtolower( $title_trimmed );
 	if ( '' === $title_norm ) {
 		return [];
 	}
 
 	$matched = [];
 	foreach ( $brands as $brand ) {
-		$name_norm = mb_strtolower( trim( $brand->name ), 'UTF-8' );
+		$name_trimmed = trim( $brand->name );
+		$name_norm    = function_exists( 'mb_strtolower' ) ? mb_strtolower( $name_trimmed, 'UTF-8' ) : strtolower( $name_trimmed );
 		if ( '' === $name_norm ) {
 			continue;
 		}
 
-		if ( false !== mb_strpos( $title_norm, $name_norm, 0, 'UTF-8' ) ) {
+		$has_match = function_exists( 'mb_strpos' )
+			? false !== mb_strpos( $title_norm, $name_norm, 0, 'UTF-8' )
+			: false !== strpos( $title_norm, $name_norm );
+
+		if ( $has_match ) {
 			$matched[] = (int) $brand->term_id;
 		}
 	}

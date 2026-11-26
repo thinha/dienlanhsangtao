@@ -70,7 +70,7 @@ add_action( 'woocommerce_account_vouchers_endpoint', 'dmc_account_vouchers_endpo
  * Disable registration on My Account — members login only.
  */
 function dmc_account_disable_registration( $value ) {
-	if ( is_account_page() ) {
+	if ( function_exists( 'is_account_page' ) && is_account_page() ) {
 		return 'no';
 	}
 	return $value;
@@ -193,7 +193,7 @@ add_action( 'wp_ajax_dmc_wishlist_toggle', 'dmc_account_ajax_wishlist_toggle' );
  * Redirect wishlist header link for guests to login.
  */
 function dmc_account_wishlist_redirect() {
-	if ( is_user_logged_in() || ! is_account_page() ) {
+	if ( is_user_logged_in() || ! function_exists( 'is_account_page' ) || ! is_account_page() ) {
 		return;
 	}
 

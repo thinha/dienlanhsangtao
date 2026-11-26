@@ -471,11 +471,12 @@ function dmc_tmp_product_section_decor_attrs( array $config ) {
 function dmc_tmp_normalize_product_section_row( array $row ) {
 	$allowed_sort = array_keys( dmc_tmp_product_section_sort_choices() );
 	$orderby      = (string) ( $row['orderby'] ?? 'popularity' );
+	$layout       = (string) ( $row['layout'] ?? 'swiper' );
 
 	return [
 		'enable'                => ! empty( $row['enable'] ),
 		'title'                 => (string) ( $row['title'] ?? '' ),
-		'layout'                => in_array( $row['layout'] ?? 'swiper', [ 'grid', 'swiper', 'flash' ], true ) ? $row['layout'] : 'swiper',
+		'layout'                => in_array( $layout, [ 'grid', 'swiper', 'flash' ], true ) ? $layout : 'swiper',
 		'source'                => (string) ( $row['source'] ?? 'bestseller' ),
 		'products'              => array_map( 'intval', (array) ( $row['products'] ?? [] ) ),
 		'category'              => (int) ( $row['category'] ?? 0 ),

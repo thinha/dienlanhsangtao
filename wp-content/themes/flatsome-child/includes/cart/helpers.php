@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Whether current request uses custom cart layout.
  */
 function dmc_is_cart_layout() {
-	return class_exists( 'WooCommerce' ) && is_cart();
+	return class_exists( 'WooCommerce' ) && function_exists( 'is_cart' ) && is_cart();
 }
 
 /**

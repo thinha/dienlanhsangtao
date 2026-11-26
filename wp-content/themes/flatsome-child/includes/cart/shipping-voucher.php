@@ -51,7 +51,7 @@ function dmc_cart_get_selected_shipping_location() {
 function dmc_cart_add_to_cart_hidden_fields() {
 	global $product;
 
-	if ( ! $product instanceof WC_Product || ! is_product() ) {
+	if ( ! $product instanceof WC_Product || ! function_exists( 'is_product' ) || ! is_product() ) {
 		return;
 	}
 
@@ -221,7 +221,7 @@ add_action( 'woocommerce_cart_calculate_fees', 'dmc_cart_add_shipping_fees' );
  * @param bool $show Whether to show shipping.
  */
 function dmc_cart_hide_wc_shipping( $show ) {
-	if ( dmc_is_cart_layout() || is_checkout() ) {
+	if ( dmc_is_cart_layout() || ( function_exists( 'is_checkout' ) && is_checkout() ) ) {
 		return false;
 	}
 
@@ -366,7 +366,7 @@ add_action( 'wp_ajax_nopriv_dmc_cart_remove_shipping', 'dmc_cart_ajax_remove_shi
  * Handle cart shipping location update (fallback POST).
  */
 function dmc_cart_handle_shipping_update() {
-	if ( ! is_cart() || 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) {
+	if ( ! dmc_is_cart_layout() || 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) {
 		return;
 	}
 
@@ -467,7 +467,7 @@ add_action( 'dmc_cart_shipping_box', 'dmc_cart_render_shipping_box' );
  * Apply session voucher when cart page loads.
  */
 function dmc_cart_apply_session_voucher() {
-	if ( ! is_cart() || ! class_exists( 'DMC_Voucher_Cart' ) ) {
+	if ( ! dmc_is_cart_layout() || ! class_exists( 'DMC_Voucher_Cart' ) ) {
 		return;
 	}
 
@@ -479,7 +479,7 @@ add_action( 'wp', 'dmc_cart_apply_session_voucher', 20 );
  * Re-sync WC coupon types when cart loads (fixed_cart vs fixed_product).
  */
 function dmc_cart_resync_voucher_coupons() {
-	if ( ! is_cart() || ! class_exists( 'DMC_Voucher_Coupon_Sync' ) ) {
+	if ( ! dmc_is_cart_layout() || ! class_exists( 'DMC_Voucher_Coupon_Sync' ) ) {
 		return;
 	}
 

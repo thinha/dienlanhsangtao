@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Whether current request uses custom checkout layout.
  */
 function dmc_is_checkout_layout() {
-	return class_exists( 'WooCommerce' ) && is_checkout();
+	return class_exists( 'WooCommerce' ) && function_exists( 'is_checkout' ) && is_checkout();
 }
 
 /**

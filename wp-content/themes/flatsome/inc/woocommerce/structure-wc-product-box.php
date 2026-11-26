@@ -86,9 +86,12 @@ if ( ! function_exists( 'flatsome_woocommerce_get_alt_product_thumbnail' ) ) {
 		$id_excludes = array(204);
 		$id_accepts = array(98,77,174,188);
 		$sanaky_cat_ids = array(211);
-		if( $brands ){
+		if( $brands && ! is_wp_error( $brands ) ){
 			foreach( $brands as $brand ){
-				array_push($data,$brand->term_id);
+				$term_id = is_object( $brand ) ? ( $brand->term_id ?? 0 ) : ( is_array( $brand ) ? ( $brand['term_id'] ?? 0 ) : 0 );
+				if ( $term_id ) {
+					array_push( $data, (int) $term_id );
+				}
 			}
 		}
 
