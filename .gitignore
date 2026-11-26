@@ -73,4 +73,5 @@ acme.sh/
 error_log
 *.log
 **/error_log
-robots.txt
+/robots.txt
+
