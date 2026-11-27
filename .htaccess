@@ -126,3 +126,14 @@ RewriteRule . /index.php [L]
   AddHandler application/x-httpd-alt-php84 .php .php8 .phtml
 </IfModule>
 # php -- END cPanel-generated handler, do not edit
+
+# BEGIN Security Hardening
+<Files xmlrpc.php>
+	Order Allow,Deny
+	Deny from all
+</Files>
+<FilesMatch "^(wp-config\.php|debug\.log|\.htaccess)$">
+	Order Allow,Deny
+	Deny from all
+</FilesMatch>
+# END Security Hardening
