@@ -75,3 +75,5 @@ error_log
 **/error_log
 /robots.txt
 
+.antigravityignore
+.cursorignore

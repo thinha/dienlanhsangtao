@@ -547,3 +547,7 @@ function enqueue_select2_assets() {
     );
 }
 add_action('wp_enqueue_scripts', 'enqueue_select2_assets');
+
+add_action('wp_footer', function () {
+    echo '<script>window.dmcAdsCurrency = "VND";</script>';
+}, 0);
