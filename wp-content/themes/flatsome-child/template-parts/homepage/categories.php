@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$categories = dmc_homepage_get_categories( 9 );
+$categories = dmc_homepage_get_categories( 0 );
 $shop_url   = class_exists( 'WooCommerce' ) ? wc_get_page_permalink( 'shop' ) : '#';
 
 $fallback = [
@@ -24,30 +24,32 @@ $fallback = [
 	[ 'icon' => 'phu-kien', 'label' => 'Phụ kiện' ],
 ];
 ?>
-<section class="card">
-	<div class="category-row">
-		<?php if ( ! empty( $categories ) && ! is_wp_error( $categories ) ) : ?>
-			<?php foreach ( $categories as $cat ) : ?>
-				<a class="category" href="<?php echo esc_url( get_term_link( $cat ) ); ?>">
-					<div class="category-icon"><?php echo dmc_homepage_term_icon_html( $cat ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
-					<?php echo esc_html( $cat->name ); ?>
+<section class="card dmc-categories-section">
+	<div class="swiper dmc-category-swiper">
+		<div class="swiper-wrapper category-row">
+			<?php if ( ! empty( $categories ) && ! is_wp_error( $categories ) ) : ?>
+				<?php foreach ( $categories as $cat ) : ?>
+					<a class="swiper-slide category" href="<?php echo esc_url( get_term_link( $cat ) ); ?>">
+						<div class="category-icon"><?php echo dmc_homepage_term_icon_html( $cat ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+						<span class="category-label"><?php echo esc_html( $cat->name ); ?></span>
+					</a>
+				<?php endforeach; ?>
+				<a class="swiper-slide category" href="<?php echo esc_url( $shop_url ); ?>">
+					<div class="category-icon"><?php echo dmc_icon( 'grid', [ 'size' => 22, 'variant' => 'blue', 'class' => 'dmc-icon--category' ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+					<span class="category-label"><?php esc_html_e( 'Xem thêm', 'flatsome-child' ); ?></span>
 				</a>
-			<?php endforeach; ?>
-			<a class="category" href="<?php echo esc_url( $shop_url ); ?>">
-				<div class="category-icon"><?php echo dmc_icon( 'grid', [ 'size' => 22, 'variant' => 'blue', 'class' => 'dmc-icon--category' ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
-				<?php esc_html_e( 'Xem thêm', 'flatsome-child' ); ?>
-			</a>
-		<?php else : ?>
-			<?php foreach ( $fallback as $item ) : ?>
-				<a class="category" href="<?php echo esc_url( $shop_url ); ?>">
-					<div class="category-icon"><?php echo dmc_icon( $item['icon'], [ 'size' => 22, 'variant' => 'blue', 'class' => 'dmc-icon--category' ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
-					<?php echo esc_html( $item['label'] ); ?>
+			<?php else : ?>
+				<?php foreach ( $fallback as $item ) : ?>
+					<a class="swiper-slide category" href="<?php echo esc_url( $shop_url ); ?>">
+						<div class="category-icon"><?php echo dmc_icon( $item['icon'], [ 'size' => 22, 'variant' => 'blue', 'class' => 'dmc-icon--category' ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+						<span class="category-label"><?php echo esc_html( $item['label'] ); ?></span>
+					</a>
+				<?php endforeach; ?>
+				<a class="swiper-slide category" href="<?php echo esc_url( $shop_url ); ?>">
+					<div class="category-icon"><?php echo dmc_icon( 'grid', [ 'size' => 22, 'variant' => 'blue', 'class' => 'dmc-icon--category' ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+					<span class="category-label"><?php esc_html_e( 'Xem thêm', 'flatsome-child' ); ?></span>
 				</a>
-			<?php endforeach; ?>
-			<a class="category" href="<?php echo esc_url( $shop_url ); ?>">
-				<div class="category-icon"><?php echo dmc_icon( 'grid', [ 'size' => 22, 'variant' => 'blue', 'class' => 'dmc-icon--category' ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
-				<?php esc_html_e( 'Xem thêm', 'flatsome-child' ); ?>
-			</a>
-		<?php endif; ?>
+			<?php endif; ?>
+		</div>
 	</div>
 </section>

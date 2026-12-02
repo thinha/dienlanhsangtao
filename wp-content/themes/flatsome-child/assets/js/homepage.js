@@ -228,6 +228,25 @@
         },
       });
     });
+
+    root.querySelectorAll('.dmc-category-swiper').forEach(function (el) {
+      new Swiper(el, {
+        slidesPerView: 'auto',
+        spaceBetween: 8,
+        rewind: true,
+        speed: 450,
+        freeMode: {
+          enabled: true,
+          momentum: true,
+          momentumRatio: 0.65,
+        },
+        autoplay: {
+          delay: 2000,
+          disableOnInteraction: false,
+          pauseOnMouseEnter: true,
+        },
+      });
+    });
   }
 
   // Flash sale countdown

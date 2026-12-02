@@ -486,6 +486,42 @@ function dmc_tmp_get_hp_widesale() {
 }
 
 /**
+ * Whether installment banner (between featured and on-sale sections) is enabled.
+ */
+function dmc_tmp_hp_installment_banner_enabled() {
+	if ( ! function_exists( 'get_field' ) ) {
+		return true;
+	}
+
+	$value = get_field( 'hp_installment_banner_enable', 'option' );
+
+	return ! isset( $value ) || (bool) $value;
+}
+
+/**
+ * Custom installment banner config from ACF.
+ *
+ * @return array{image: array<string, string>|null, link: string}|null
+ */
+function dmc_tmp_get_hp_installment_banner() {
+	if ( ! function_exists( 'get_field' ) ) {
+		return null;
+	}
+
+	$image = dmc_tmp_image_field( dmc_tmp_option( 'hp_installment_banner_image' ) );
+	$link  = trim( (string) dmc_tmp_option( 'hp_installment_banner_link', '' ) );
+
+	if ( ! $image ) {
+		return null;
+	}
+
+	return [
+		'image' => $image,
+		'link'  => $link,
+	];
+}
+
+/**
  * Render benefit icon HTML.
  *
  * @param array{icon_slug:string,icon:array<string,string>|null,title:string} $benefit Benefit row.

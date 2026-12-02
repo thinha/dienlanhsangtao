@@ -77,3 +77,4 @@ error_log
 
 .antigravityignore
 .cursorignore
+.htaccess
